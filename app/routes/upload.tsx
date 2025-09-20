@@ -54,6 +54,7 @@ const handleSelectFile = (file: File | null) => {
         await kv.set(`resume:${uuid}`, JSON.stringify(data));
         setStatusText("Analyzing complete, redirecting..")
         console.log(data)
+        navigate(`/resume/${uuid}`)
 
     }
     const handleSubmit = (event:FormEvent<HTMLFormElement>) => {
