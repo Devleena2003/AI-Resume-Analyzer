@@ -1,87 +1,92 @@
-# Welcome to React Router!
+# AI Resume Analyzer
 
-A modern, production-ready template for building full-stack React applications using React Router.
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+A **frontend-centric SPA** that analyzes resumes using **Puter AI**. Users upload a PDF resume, the app converts it to an image, runs AI analysis, and shows structured feedback (ATS score, strengths, improvements).
 
 ---
 
-Built with ❤️ using React Router.
+## Tech Stack
+
+- **React 19 + React Router v7** (SPA, SSR disabled)
+- **TypeScript + Vite**
+- **Tailwind CSS v4**
+- **Zustand** (state management)
+- **Puter.js SDK** (auth, file system, KV store, AI)
+- **pdfjs-dist** (PDF → PNG conversion)
+
+---
+
+## Key Structure
+
+```
+app/
+├── root.tsx # App shell, Puter init
+├── routes.ts # Route map
+├── routes/ # home, auth, upload, resume
+├── components/ # UI components
+├── lib/
+│ ├── puter.ts # Zustand + Puter SDK wrapper
+│ └── pdfToImage.ts
+├── constants/ # AI prompts & schemas
+├── types/ # Type definitions
+
+```
+
+---
+
+## Core Responsibilities
+
+### Frontend
+- SPA routing and UI rendering
+- Auth gating using Puter auth
+- Resume upload and preview
+
+### State & Integration
+- Zustand store wraps Puter APIs
+- Handles auth, FS, KV, and AI calls
+
+### Resume Processing
+1. Upload PDF → Puter FS  
+2. Convert first page to PNG  
+3. Store metadata in KV (`resume:{id}`)  
+4. Run AI analysis (Claude 3.7 Sonnet)  
+5. Save feedback and display results  
+
+---
+
+## Data Model
+
+**Resume (KV)**
+- id, resumePath, imagePath
+- companyName, jobTitle, jobDescription
+- feedback (AI result)
+
+**Feedback**
+- overallScore
+- ATS score & tips
+- content, structure, skills insights
+
+---
+
+## Flow Diagram
+<img width="1024" height="1536" alt="ChatGPT Image Dec 22, 2025, 11_56_53 AM" src="https://github.com/user-attachments/assets/0e056935-b617-4a33-9642-ec5760e7ccbf" />
+
+## Run Locally
+
+### Prerequisites
+- Node.js **18+**
+- npm or pnpm
+
+
+### Steps
+
+```bash
+# Clone this repo
+git clone https://github.com/Devleena2003/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
+
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
